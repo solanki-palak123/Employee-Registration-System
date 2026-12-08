@@ -25,7 +25,7 @@ pipeline{
         steps{
             withSonarQubeEnv('SonarQube'){
                dir('Backend/Employee Registration/Employee-Registration'){
-                  sh './mvnw sonar:sonar -Dsonar.projectKey=employee-registration'
+                  sh './mvnw sonar:sonar -Dsonar.projectKey=Employee-Registration'
                }
             }
         }
