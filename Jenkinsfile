@@ -30,6 +30,17 @@ pipeline{
             }
         }
     }
+    stage('OWASP Dependency Check')
+        steps{
+           dir('Backend/Employee Registration/Employee-Registration'){
+                   dependencyCheck odcInstallation: 'DP-Check',
+                            additionalArguments: '--scan . --format HTML'
+
+                   dependencyCheckPublisher pattern: '**/dependency-check-report.xml'
+           }
+        }
+    }
+          
     stage('Docker Build'){
       steps{
            dir('Backend/Employee Registration/Employee-Registration'){
