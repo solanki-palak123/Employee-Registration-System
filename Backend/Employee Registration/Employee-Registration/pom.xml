@@ -49,19 +49,19 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 			</plugin>
-		</plugins>
-		<plugin>
-           <groupId>org.apache.maven.plugins</groupId>
-           <artifactId>maven-checkstyle-plugin</artifactId>
-           <version>3.6.0</version>
-           <executions>
-             <execution>
-                   <phase>validate</phase>
-                   <goals>
-                    <goal>check</goal>
-                   </goals>
-             </execution>
-           </executions>
-        </plugin>
-	</build>
+			<plugin>
+                 <groupId>org.apache.maven.plugins</groupId>
+                  <artifactId>maven-checkstyle-plugin</artifactId>
+                 <version>3.6.0</version>
+                 <executions>
+                    <execution>
+                          <phase>validate</phase>
+                          <goals>
+                          <goal>check</goal>
+                           </goals>
+                    </execution>
+                 </executions>
+             </plugin>
+		  </plugins>
+	 </build>
 </project>
