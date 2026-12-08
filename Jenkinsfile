@@ -30,7 +30,7 @@ pipeline{
             }
         }
     }
-    stage('OWASP Dependency Check')
+    stage('OWASP Dependency Check'){
         steps{
            dir('Backend/Employee Registration/Employee-Registration'){
                    dependencyCheck odcInstallation: 'DP-Check',
