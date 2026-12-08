@@ -32,11 +32,13 @@ pipeline{
     }
     stage('OWASP Dependency Check'){
         steps{
-           dir('Backend/Employee Registration/Employee-Registration'){
+           withCredentials([string(credentialsId: 'nvd-api-key', variable: 'NVD_API_KEY')]){
+              dir('Backend/Employee Registration/Employee-Registration'){
                    dependencyCheck odcInstallation: 'DP-Check',
-                            additionalArguments: '--scan . --format HTML'
+                           additionalArguments: "--scan . --format HTML --nvdApiKey ${NVD_API_KEY}"
 
                    dependencyCheckPublisher pattern: '**/dependency-check-report.xml'
+              }
            }
         }
     }
