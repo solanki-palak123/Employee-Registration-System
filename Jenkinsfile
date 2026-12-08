@@ -10,6 +10,7 @@ pipeline{
            }
       }
     }
+    
 
     stage('Test'){
         steps{
@@ -20,6 +21,15 @@ pipeline{
             }
         }
      } 
+    stage('SonarQube Analysis'){
+        steps{
+            withSonarQubeEnv('SonarQube'){
+               dir('Backend/Employee Registration/Employee-Registration'){
+                  sh './mvnw sonar:sonar -Dsonar.projectKey=employee-registration'
+               }
+            }
+        }
+    }
     stage('Docker Build'){
       steps{
            dir('Backend/Employee Registration/Employee-Registration'){
