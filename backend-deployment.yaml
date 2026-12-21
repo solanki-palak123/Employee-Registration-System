@@ -12,9 +12,12 @@ spec:
       labels:
         app: backend
     spec:
+     imagePullSecrets:
+       - name: ghcr-secret
      containers:
        - name: backend
-         image: backend-image:v3
+         image: ghcr.io/solanki-palak123/employee-registration-backend:latest
+         imagePullPolicy: Always
          ports: 
           - containerPort: 8080
          readinessProbe:

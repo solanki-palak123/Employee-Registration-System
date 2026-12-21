@@ -12,8 +12,11 @@ spec:
         labels:
            app: frontend
      spec:
+       imagePullSecrets:
+         - name: ghcr-secret
        containers:
          - name: frontend-container
-           image: frontend-image:v8
+           image: ghcr.io/solanki-palak123/employee-registration-frontend:latest
+           imagePullPolicy: Always
            ports:
              - containerPort: 80
