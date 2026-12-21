@@ -44,6 +44,7 @@ pipeline{
                     docker tag backend-image:v8 ghcr.io/solanki-palak123/employee-registration-backend:latest
                     docker push ghcr.io/solanki-palak123/employee-registration-backend:latest
                   
+                    echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_USER" --password-stdin
                     docker tag frontend-image:v8 ghcr.io/solanki-palak123/employee-registration-frontend:latest
                     docker push ghcr.io/solanki-palak123/employee-registration-frontend:latest
                     
