@@ -21,15 +21,13 @@ pipeline{
             }
         }
      }
-          
-    stage('Docker Build'){
-      steps{
-           dir('Backend/Employee Registration/Employee-Registration'){
-           sh 'docker build -t backend-image:v8 .'
-           }
-           dir('Frontend/fullstack-front'){
-            sh 'docker build -t frontend-image:v8 .'
-           }
+     stage('SonarQube Analysis'){
+       steps{
+        withSonarQubeEnv('SonarQube'){
+            dir('Backend/Employee Registration/Employee-Registration'){
+                sh './mvnw sonar:sonar -Dsonar.projectKey=Employee-Registration'
+            }
+        }
       }
     }
     stage('OWASP Dependency Check'){
@@ -43,6 +41,17 @@ pipeline{
         }
      }
    }
+          
+    stage('Docker Build'){
+      steps{
+           dir('Backend/Employee Registration/Employee-Registration'){
+           sh 'docker build -t backend-image:v8 .'
+           }
+           dir('Frontend/fullstack-front'){
+            sh 'docker build -t frontend-image:v8 .'
+           }
+      }
+    }
     stage('Publish'){
       steps{
             withCredentials([usernamePassword(
