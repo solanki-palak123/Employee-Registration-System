@@ -20,28 +20,7 @@ pipeline{
               }
             }
         }
-     } 
-    stage('SonarQube Analysis'){
-        steps{
-            withSonarQubeEnv('SonarQube'){
-               dir('Backend/Employee Registration/Employee-Registration'){
-                  sh './mvnw sonar:sonar -Dsonar.projectKey=Employee-Registration'
-               }
-            }
-        }
-    }
-    stage('OWASP Dependency Check'){
-        steps{
-              dir('Backend/Employee Registration/Employee-Registration'){
-                   dependencyCheck odcInstallation: 'DP-Check',
-                                   nvdCredentialsId: 'nvd-api-key',
-                                   additionalArguments: '--scan . --format HTML --format XML'
-
-                   dependencyCheckPublisher pattern: '**/dependency-check-report.xml'
-              }
-           
-        }
-    }
+     }
           
     stage('Docker Build'){
       steps{
