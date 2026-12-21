@@ -38,7 +38,8 @@ spec:
                 port: 8080
            initialDelaySeconds: 5
            periodSeconds: 10
-           failureThreshold: 12
+           timeoutSeconds: 5
+           failureThreshold: 18
          env:
           - name: DB_PASSWORD
             valueFrom:
