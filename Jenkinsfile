@@ -53,6 +53,20 @@ pipeline{
                   '''
               }    
           }
+    }
+    stage('Deploy to Kubernetes'){
+      steps{
+           withKubeConfig(credentialsId: 'kubeconfig-cred'){
+              sh '''
+                 kubectl apply -f mysql-deployment.yaml -f mysql-service.yaml
+                 kubectl apply -f backend-deployment.yaml -f backend-service.yaml
+                 kubectl apply -f frontend-deployment.yaml -f frontend-service.yaml
+                 kubectl apply -f employee-ingress.yaml
+                 kubectl rollout restart deployment/backend-deployment
+                 kubectl rollout restart deployment/frontend-deployment
+                 kubectl get pods
+                 '''
+            }
+     }
    }
  }
-}
